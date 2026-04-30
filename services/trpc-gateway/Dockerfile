@@ -31,5 +31,6 @@ RUN pnpm --filter @print-farm/db exec prisma generate --schema=prisma/schema.pri
 
 EXPOSE 4000
 
-# At container start: migrate then serve with tsx (handles TS workspace packages natively)
-CMD ["sh", "-c", "pnpm --filter @print-farm/db exec prisma migrate deploy --schema=prisma/schema.prisma && pnpm --filter @print-farm/trpc-gateway exec tsx src/index.ts"]
+# At container start: push schema to DB then serve with tsx
+# db push syncs schema directly — no migration files needed for initial setup
+CMD ["sh", "-c", "pnpm --filter @print-farm/db exec prisma db push --schema=prisma/schema.prisma --accept-data-loss && pnpm --filter @print-farm/trpc-gateway exec tsx src/index.ts"]
