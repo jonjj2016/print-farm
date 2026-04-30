@@ -13,7 +13,8 @@
   "dependencies": {
     "@print-farm/types": "workspace:*",
     "@print-farm/db": "workspace:*",
-    "@print-farm/trpc": "workspace:*"
+    "@print-farm/trpc": "workspace:*",
+    "dotenv": "^16.5.0"
   },
   "devDependencies": {
     "tsx": "^4.19.3",

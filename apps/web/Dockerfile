@@ -1,0 +1,40 @@
+FROM node:22-alpine AS base
+ENV PNPM_HOME="/pnpm"
+ENV PATH="$PNPM_HOME:$PATH"
+RUN corepack enable
+
+# ── Install deps ─────────────────────────────────────────────────────────────
+FROM base AS deps
+WORKDIR /app
+COPY pnpm-workspace.yaml package.json pnpm-lock.yaml* .npmrc* ./
+COPY apps/web/package.json apps/web/
+RUN pnpm install --frozen-lockfile
+
+# ── Build ────────────────────────────────────────────────────────────────────
+FROM base AS builder
+WORKDIR /app
+COPY pnpm-workspace.yaml package.json ./
+COPY --from=deps /app/node_modules ./node_modules
+COPY tsconfig.base.json ./
+COPY apps/web/ ./apps/web/
+
+ENV NEXT_TELEMETRY_DISABLED=1
+RUN mkdir -p apps/web/public
+RUN pnpm --filter @print-farm/web build
+
+# ── Runtime ──────────────────────────────────────────────────────────────────
+FROM base AS runner
+WORKDIR /app
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+
+# Next.js standalone output: server.js lands at the root of the standalone dir,
+# not nested. Static/public must match where server.js expects them.
+COPY --from=builder /app/apps/web/.next/standalone      ./
+COPY --from=builder /app/apps/web/.next/static          ./apps/web/.next/static
+COPY --from=builder /app/apps/web/public                ./apps/web/public
+
+EXPOSE 3000
+ENV PORT=3000
+ENV HOSTNAME="0.0.0.0"
+CMD ["node", "apps/web/server.js"]
