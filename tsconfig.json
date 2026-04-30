@@ -1,0 +1,20 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/shared/types" },
+    { "path": "packages/shared/validators" },
+    { "path": "packages/shared/db" },
+    { "path": "packages/shared/trpc" },
+    { "path": "packages/toolkit/ui-kit" },
+    { "path": "packages/toolkit/model-viewer" },
+    { "path": "packages/toolkit/upload-zone" },
+    { "path": "packages/toolkit/data-table" },
+    { "path": "packages/toolkit/notifications" },
+    { "path": "services/users-service" },
+    { "path": "services/orders-service" },
+    { "path": "services/quotes-service" },
+    { "path": "services/trpc-gateway" },
+    { "path": "apps/web" },
+    { "path": "apps/admin" }
+  ]
+}
