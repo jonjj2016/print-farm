@@ -7,7 +7,8 @@ RUN corepack enable
 FROM base AS deps
 WORKDIR /app
 COPY pnpm-workspace.yaml package.json pnpm-lock.yaml* .npmrc* ./
-COPY apps/web/package.json apps/web/
+COPY apps/web/package.json                        apps/web/
+COPY packages/toolkit/ui-kit/package.json         packages/toolkit/ui-kit/
 RUN pnpm install --frozen-lockfile
 
 # ── Build ────────────────────────────────────────────────────────────────────
@@ -16,6 +17,7 @@ WORKDIR /app
 COPY pnpm-workspace.yaml package.json ./
 COPY --from=deps /app/node_modules ./node_modules
 COPY tsconfig.base.json ./
+COPY packages/toolkit/ui-kit/ ./packages/toolkit/ui-kit/
 COPY apps/web/ ./apps/web/
 
 ENV NEXT_TELEMETRY_DISABLED=1

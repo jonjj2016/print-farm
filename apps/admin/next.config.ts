@@ -3,7 +3,6 @@ import path from "path";
 
 const nextConfig: NextConfig = {
   output: "standalone",
-  // Tell Next.js file tracer the monorepo root so it can find pnpm's hoisted node_modules
   outputFileTracingRoot: path.join(__dirname, "../../"),
   transpilePackages: [
     "@print-farm/ui-kit",
@@ -12,6 +11,13 @@ const nextConfig: NextConfig = {
     "@print-farm/data-table",
     "@print-farm/notifications",
   ],
+  webpack(config) {
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      "@ui": path.resolve(__dirname, "../../packages/toolkit/ui-kit/src"),
+    };
+    return config;
+  },
 };
 
 export default nextConfig;

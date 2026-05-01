@@ -2,24 +2,21 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "target": "ES2017",
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
+    "lib": ["dom", "dom.iterable", "esnext"],
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "jsx": "preserve",
     "incremental": true,
-    "plugins": [
-      {
-        "name": "next"
-      }
-    ],
+    "plugins": [{ "name": "next" }],
     "paths": {
-      "@/*": [
-        "./src/*"
-      ]
+      "@/*": ["./src/*"],
+      "@ui": ["../../packages/toolkit/ui-kit/src/index.ts"],
+      "@ui/*": ["../../packages/toolkit/ui-kit/src/*"],
+      "@db": ["../../packages/shared/db/src/index.ts"],
+      "@db/*": ["../../packages/shared/db/src/*"],
+      "@validators": ["../../packages/shared/validators/src/index.ts"],
+      "@validators/*": ["../../packages/shared/validators/src/*"],
+      "@types-shared": ["../../packages/shared/types/src/index.ts"]
     },
     "allowJs": true,
     "noEmit": true,
@@ -31,7 +28,5 @@
     "**/*.tsx",
     ".next/types/**/*.ts"
   ],
-  "exclude": [
-    "node_modules"
-  ]
+  "exclude": ["node_modules"]
 }

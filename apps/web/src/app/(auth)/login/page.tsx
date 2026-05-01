@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { signIn } from "@/lib/auth-client";
+import { Button } from "@ui/components/ui/button";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -24,11 +25,11 @@ export default function LoginPage() {
       return;
     }
 
-    router.push("/");
+    router.push("/dashboard");
   }
 
   async function handleGoogle() {
-    await signIn.social({ provider: "google", callbackURL: "/" });
+    await signIn.social({ provider: "google", callbackURL: "/dashboard" });
   }
 
   return (
@@ -51,16 +52,16 @@ export default function LoginPage() {
           required
         />
         {error && <p style={{ color: "red", margin: 0 }}>{error}</p>}
-        <button type="submit" disabled={loading}>
+        <Button type="submit" disabled={loading}>
           {loading ? "Signing in…" : "Sign in"}
-        </button>
+        </Button>
       </form>
 
       <hr style={{ margin: "24px 0" }} />
 
-      <button onClick={handleGoogle} style={{ width: "100%" }}>
+      <Button onClick={handleGoogle} style={{ width: "100%" }}>
         Continue with Google
-      </button>
+      </Button>
 
       <p style={{ marginTop: 16, textAlign: "center" }}>
         No account? <a href="/register">Register</a>
