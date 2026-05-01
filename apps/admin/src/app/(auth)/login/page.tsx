@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { signIn } from "@/lib/auth-client";
-
+import { Button } from "@ui/components/ui/button";
 export default function AdminLoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
@@ -47,9 +47,9 @@ export default function AdminLoginPage() {
           required
         />
         {error && <p style={{ color: "red", margin: 0 }}>{error}</p>}
-        <button type="submit" disabled={loading}>
+        <Button variant={"destructive"} type="submit" disabled={loading}>
           {loading ? "Signing in…" : "Sign in"}
-        </button>
+        </Button>
       </form>
     </main>
   );
