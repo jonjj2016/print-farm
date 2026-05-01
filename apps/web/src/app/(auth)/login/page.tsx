@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { signIn } from "@/lib/auth-client";
-import { Button } from "@ui/components/ui/button";
+import { Button } from "@ui";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -52,7 +52,7 @@ export default function LoginPage() {
           required
         />
         {error && <p style={{ color: "red", margin: 0 }}>{error}</p>}
-        <Button type="submit" disabled={loading}>
+        <Button type="submit" variant={"outline"} disabled={loading}>
           {loading ? "Signing in…" : "Sign in"}
         </Button>
       </form>
